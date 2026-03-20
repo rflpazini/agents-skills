@@ -2,7 +2,7 @@
 name: tdd-java-go
 description: >-
   Test-driven development for Java and Go projects. Use when implementing any feature, bug fix,
-  refactor, or behavior change in Java (JUnit 5, Spring Boot, Maven) or Go (stdlib testing, testify).
+  refactor, or behavior change in Java (JUnit 5, Spring Boot, Gradle) or Go (stdlib testing, testify).
   Enforces red-green-refactor with a refactoring philosophy that prioritizes performance, readability,
   simplicity, and zero tolerance for over-engineering. Trigger on: new features, bug fixes, adding tests,
   refactoring code, or any task that modifies production logic.
@@ -43,7 +43,7 @@ Requirements:
 
 ```bash
 # Java
-mvn test -pl . -Dtest="ClassTest#methodName"
+./gradlew test --tests "*.ClassTest.methodName"
 
 # Go
 go test -run TestMethodName ./pkg/...
@@ -69,7 +69,7 @@ Write the simplest, most obvious code that makes the test green. Nothing more.
 
 ```bash
 # Java — run full suite to catch regressions
-mvn test
+./gradlew test
 
 # Go — with race detector
 go test -race ./...
