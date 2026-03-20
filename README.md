@@ -21,6 +21,7 @@ Rules (`.mdc` files) are always-on directives that shape agent behavior at the w
 | `integration-test-testcontainers` | Integration tests with Testcontainers for Go (Redis, DynamoDB, MongoDB). |
 | `market-research` | Market sizing, competitive analysis, and decision-oriented research. |
 | `mcp-docker-jira-confluence` | Jira and Confluence access via MCP Docker server. |
+| `open-pr` | Create PRs with `[TICKET_KEY]: summary` title, follows repo PR templates. |
 | `tdd-java-go` | Red-green-refactor TDD for Java (JUnit 5, Spring Boot) and Go (stdlib, testify). |
 
 ## Rules
@@ -42,6 +43,7 @@ skills/
     integration-test-testcontainers/
     market-research/
     mcp-docker-jira-confluence/
+    open-pr/
     tdd-java-go/
   cursor-rules/
     always-works.mdc
