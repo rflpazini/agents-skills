@@ -1,0 +1,24 @@
+---
+description: Enforce PR standards when creating pull requests
+alwaysApply: true
+---
+
+# Open PR
+
+When asked to create, open, or submit a pull request, invoke the `open-pr` skill and follow it strictly.
+
+## Always Draft
+
+Every PR is created as a **draft** (`--draft` flag). No exceptions. The user reviews it before requesting reviewers.
+
+## Pre-PR Checklist
+
+Before creating the PR, verify:
+
+1. **Scope is tight** — the diff addresses one ticket/concern. If unrelated changes crept in, flag them.
+2. **No leftover TODOs** — no `// TODO`, `// FIXME`, or placeholder code in the diff.
+3. **No pending refactors** — if the code needs further cleanup, do it now or split into a follow-up ticket. Don't ship known debt.
+4. **Tests cover the change** — every new/modified behavior has a corresponding test.
+5. **Build is green** — `./gradlew test` passes with clean output before pushing.
+
+If any check fails, stop and fix it before opening the PR.

@@ -30,6 +30,7 @@ Rules (`.mdc` files) are always-on directives that shape agent behavior at the w
 |------|-------------|
 | `always-works.mdc` | Enforces TDD-first workflow + Always Works verification on every change. |
 | `jira-confluence-mcp.mdc` | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
+| `open-pr.mdc` | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
 
 ## Structure
 
@@ -48,6 +49,7 @@ skills/
   cursor-rules/
     always-works.mdc
     jira-confluence-mcp.mdc
+    open-pr.mdc
 ```
 
 ## Installation

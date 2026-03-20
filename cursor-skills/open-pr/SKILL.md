@@ -45,5 +45,5 @@ Example summary:
 2. If a Jira ticket key is available, fetch the ticket via MCP for extra context
 3. Compose title and body following the rules above
 4. Push the branch with `git push -u origin HEAD`
-5. Create the PR with `gh pr create --title "..." --body "..."`
+5. Create the PR as draft with `gh pr create --draft --title "..." --body "..."`
 6. Return the PR URL to the user
