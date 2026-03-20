@@ -1,0 +1,28 @@
+---
+description: Enforce TDD + Always Works on every code change
+alwaysApply: true
+---
+
+# Always Works
+
+Every code change (features, bug fixes, refactors, config changes) follows this chain:
+
+## 1. TDD — Write tests first
+
+Invoke the `tdd-java-go` skill and follow red-green-refactor strictly:
+- **RED**: Write a failing test before any production code
+- **GREEN**: Write minimal code to pass
+- **REFACTOR**: Clean up with tests green — apply SOLID, eliminate dead code, use Java 17 / Go idioms
+
+No production code without a failing test first. No exceptions.
+
+## 2. Always Works — Prove it works
+
+After TDD is complete, invoke the `always-works` skill and verify:
+- Built and ran the code successfully
+- Triggered the exact feature modified
+- Personally observed the expected result
+- Checked logs/output for hidden failures
+- All tests pass with clean output
+
+"Should work" is never acceptable — only "does work" backed by evidence.

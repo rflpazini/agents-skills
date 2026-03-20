@@ -1,0 +1,14 @@
+---
+description: Enforce using MCP_DOCKER tools for all Jira and Confluence interactions
+alwaysApply: true
+---
+
+# Jira & Confluence via MCP_DOCKER
+
+When a Jira ticket key is mentioned (pattern: `PROJ-1234`), or the user asks about Jira issues, sprints, boards, or Confluence pages:
+
+1. Use `CallMcpTool` with `server: "user-MCP_DOCKER"` — never guess ticket content from context alone
+2. Read the `mcp-docker-jira-confluence` skill at `~/.cursor/skills/mcp-docker-jira-confluence/SKILL.md` for tool details and workflows
+3. When fetching a ticket for context, request description and comments (`comment_limit: 5`)
+4. Summarize the relevant information before proceeding with the user's request
+5. If the first MCP call returns empty or "not found", retry once — the Docker connection can be slow to initialize

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TDD for Java & Go"
+  short_description: "Test-driven development for Java and Go projects"
+  default_prompt: "Use $tdd-java-go to implement this feature with test-driven development"
