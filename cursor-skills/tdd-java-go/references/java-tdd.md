@@ -82,7 +82,15 @@ public record SyncSkipped(String userId, String reason) implements SyncResult {}
 
 ## Test Framework: JUnit 5 + Mockito
 
-### Test Structure
+### Test Structure — Given / When / Then
+
+Every test body uses `// given`, `// when`, `// then` comments to separate the three phases.
+This follows the [Given-When-Then](https://martinfowler.com/bliki/GivenWhenThen.html) convention
+(also known as Arrange-Act-Assert) to make intent obvious at a glance.
+
+- **given** — set up preconditions (state, mocks, test data)
+- **when** — execute the behavior under test
+- **then** — assert the expected outcome
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -93,24 +101,31 @@ class UserServiceTest {
 
     @Test
     void findById_returnsUser_whenExists() {
+        // given
         var expected = new User(1L, "alice@test.com");
         when(repository.findById(1L)).thenReturn(Optional.of(expected));
 
+        // when
         var result = service.findById(1L);
 
+        // then
         assertThat(result).isEqualTo(expected);
     }
 
     @Test
     void findById_throwsNotFound_whenMissing() {
+        // given
         when(repository.findById(99L)).thenReturn(Optional.empty());
 
+        // when / then
         assertThatThrownBy(() -> service.findById(99L))
                 .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining("99");
     }
 }
 ```
+
+Use `// when / then` on a single block when the action and assertion are inseparable (e.g. `assertThatThrownBy`).
 
 ### Naming Convention
 
@@ -150,7 +165,14 @@ class PlutoBiSyncServiceIT {
 
     @Test
     void publish_sendsKafkaMessage_forRealUser() {
-        // use real service wiring, mock only the external boundary
+        // given
+        // ... set up test user
+
+        // when
+        // ... call the service method
+
+        // then
+        // ... verify kafka interaction
     }
 }
 ```
