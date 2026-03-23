@@ -23,12 +23,13 @@ Rules (`.mdc` files) are always-on directives that shape agent behavior at the w
 | `mcp-docker-jira-confluence` | Jira and Confluence access via MCP Docker server. |
 | `open-pr` | Create PRs with `[TICKET_KEY]: summary` title, follows repo PR templates. |
 | `tdd-java-go` | Red-green-refactor TDD for Java (JUnit 5, Spring Boot) and Go (stdlib, testify). |
+| `test-coverage` | Enforce ≥80% line coverage on changed files via JaCoCo / go test -coverprofile. |
 
 ## Rules
 
 | Rule | Description |
 |------|-------------|
-| `always-works.mdc` | Enforces TDD-first workflow + Always Works verification on every change. |
+| `always-works.mdc` | Enforces TDD → Coverage Gate → Always Works chain on every change. |
 | `jira-confluence-mcp.mdc` | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
 | `open-pr.mdc` | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
 
@@ -46,11 +47,20 @@ skills/
     mcp-docker-jira-confluence/
     open-pr/
     tdd-java-go/
+    test-coverage/
+  claude-agents/
+    code-reviewer.md
   cursor-rules/
     always-works.mdc
     jira-confluence-mcp.mdc
     open-pr.mdc
 ```
+
+## Claude Code Agents
+
+| Agent | Description |
+|-------|-------------|
+| `code-reviewer` | Staff-level code reviewer for Java and Go with persistent memory. |
 
 ## Installation
 
@@ -65,6 +75,7 @@ cp cursor-rules/*.mdc /path/to/project/.cursor/rules/
 
 ```bash
 cp -R cursor-skills/* ~/.claude/skills/
+cp claude-agents/*.md ~/.claude/agents/
 ```
 
 ### Codex

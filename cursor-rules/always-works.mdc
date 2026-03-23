@@ -1,5 +1,5 @@
 ---
-description: Enforce TDD + Always Works on every code change
+description: Enforce TDD + Coverage Gate + Always Works on every code change
 alwaysApply: true
 ---
 
@@ -16,9 +16,19 @@ Invoke the `tdd-java-go` skill and follow red-green-refactor strictly:
 
 No production code without a failing test first. No exceptions.
 
-## 2. Always Works — Prove it works
+## 2. Coverage Gate — Prove it's tested
 
-After TDD is complete, invoke the `always-works` skill and verify:
+After TDD is complete, invoke the `test-coverage` skill and enforce:
+- Run `./gradlew test jacocoTestReport` (or `go test -coverprofile` for Go)
+- Every changed production file has **≥80% line coverage**
+- Print the coverage summary table
+- If any file is below 80%, write more tests before proceeding
+
+No PR without meeting the coverage gate. No exceptions.
+
+## 3. Always Works — Prove it works
+
+After coverage is verified, invoke the `always-works` skill and verify:
 - Built and ran the code successfully
 - Triggered the exact feature modified
 - Personally observed the expected result
