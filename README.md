@@ -24,6 +24,7 @@ Rules (`.mdc` files) are always-on directives that shape agent behavior at the w
 | `open-pr` | Create PRs with `[TICKET_KEY]: summary` title, follows repo PR templates. |
 | `tdd-java-go` | Red-green-refactor TDD for Java (JUnit 5, Spring Boot) and Go (stdlib, testify). |
 | `test-coverage` | Enforce ≥80% line coverage on changed files via JaCoCo / go test -coverprofile. |
+| `staff-career-consultant` | Career consultant for Senior→Staff transition based on *The Staff Engineer's Path* and *The Pragmatic Programmer*. |
 
 ## Rules
 
@@ -48,6 +49,7 @@ skills/
     open-pr/
     tdd-java-go/
     test-coverage/
+    staff-career-consultant/
   claude-agents/
     code-reviewer.md
   cursor-rules/
