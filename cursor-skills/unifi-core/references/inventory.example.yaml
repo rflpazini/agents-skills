@@ -1,0 +1,48 @@
+# SSH inventory template for unifi-ops-ssh.
+#
+# Copy this to ~/.config/unifi-specialist/inventory.yaml and fill in your devices.
+# Used by the unifi-ops-ssh skill to look up reachable hosts before any change.
+#
+# Auth: SSH KEY ONLY. Passwords are not supported by this skill.
+# Generate a key (if needed): ssh-keygen -t ed25519 -f ~/.ssh/unifi
+# Push to device: ssh-copy-id -i ~/.ssh/unifi.pub <device-user>@<device-ip>
+
+site: home
+
+devices:
+  gateway:
+    - name: udm-pro
+      role: gateway
+      host: 192.168.1.1
+      user: root
+      ssh_key: ~/.ssh/unifi
+      model: UDM-Pro
+      notes: primary edge
+
+  switches:
+    - name: usw-pro-24
+      role: switch
+      host: 192.168.1.2
+      user: root
+      ssh_key: ~/.ssh/unifi
+      model: USW-Pro-24-PoE
+
+  access_points:
+    - name: u6-livingroom
+      role: ap
+      host: 192.168.1.10
+      user: root
+      ssh_key: ~/.ssh/unifi
+      model: U6-Pro
+
+# Optional: tags help domain skills filter targets quickly.
+tags:
+  multi_gig_clients:
+    - 192.168.1.100   # workstation with 2.5G NIC
+    - 192.168.1.101   # NAS with 10G NIC
+
+# Pre-flight rules:
+# 1. Every host MUST be reachable via TCP 22 before any change.
+# 2. Every change MUST capture an inverse command (rollback) BEFORE applying.
+# 3. Management VLAN, firmware mass-update, and "Block All" are HIGH risk
+#    and never auto-execute regardless of confirmation flag.
