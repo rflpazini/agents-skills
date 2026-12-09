@@ -10,7 +10,7 @@ description: >-
 
 # Test Coverage Gate — 80% Minimum
 
-Every code change must prove ≥80% line coverage on the files it touches. No exceptions.
+Every code change must prove ≥80% line coverage on the files it touches.
 
 ## Workflow
 

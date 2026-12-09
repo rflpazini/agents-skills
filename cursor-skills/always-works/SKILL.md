@@ -42,16 +42,6 @@ Validation must match the type of change:
 - **Logic**: Simulate the specific workflow end-to-end.
 - **Config**: Restart service to ensure configuration loads cleanly.
 
-## The Embarrassment Test
+## Why it matters
 
-Ask yourself: *If a user records this feature failing, will I be embarrassed by my shortcut?*
-
-## Time Economics
-
-- Time saved skipping validation: ~30 seconds
-- Time lost fixing fallout: ~30 minutes
-- User trust lost: priceless
-
-Users don't excuse repeated failures. They conclude: *"This engineer can't deliver."*
-
-That's not an option. Always Works™ means Always Tested™.
+Checking takes seconds. A failure the user finds costs a rework and their trust in your next "done". Always Works™ means Always Tested™.

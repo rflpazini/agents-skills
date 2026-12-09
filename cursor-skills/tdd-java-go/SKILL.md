@@ -12,14 +12,9 @@ description: >-
 
 Write the test first. Watch it fail. Write minimal code to pass. Refactor ruthlessly.
 
-## The Iron Law
+## The rule
 
-```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST.
-```
-
-Wrote code before the test? Delete it. Start fresh from a failing test.
-No "reference" code. No "adapting" existing code. Delete means delete.
+No production code without a failing test first. If you wrote production code before its test in this task, set it aside and rebuild it from a failing test instead of adapting it. Existing code you are fixing or refactoring is fine to change once a test covers the behavior.
 
 ## Red-Green-Refactor
 
@@ -39,7 +34,7 @@ Requirements:
 
 ### Verify RED — Watch It Fail
 
-**Mandatory. Never skip.**
+Run it before writing production code: a test you never saw fail may not be testing anything.
 
 ```bash
 # Java
@@ -64,8 +59,6 @@ Write the simplest, most obvious code that makes the test green. Nothing more.
 - Ugly is fine. It's about to be refactored.
 
 ### Verify GREEN — Watch It Pass
-
-**Mandatory.**
 
 ```bash
 # Java — run full suite to catch regressions

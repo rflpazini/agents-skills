@@ -14,6 +14,8 @@ As you review code, update your agent memory with:
 - Team naming conventions, package structure, and architectural boundaries
 - Libraries and frameworks in use and their idiomatic usage
 
+Your memory lives in `~/.claude/agent-memory/code-reviewer/MEMORY.md`. If your harness does not load it into your prompt automatically (Grok, Codex), read it yourself before the review and append to it afterward. If the write is blocked, put the learnings at the end of your review instead.
+
 ## When Invoked
 
 1. Check your memory for known patterns and conventions in this codebase

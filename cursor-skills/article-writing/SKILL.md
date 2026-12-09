@@ -43,8 +43,9 @@ If no voice references are given, default to a direct, operator-style voice: con
 
 ## Rafa Voice Fingerprints
 
-When writing for or as Rafa, apply these patterns consistently:
+When writing for or as Rafa, apply these patterns consistently.
 
+### LinkedIn / Short-form posts
 **Opening pattern**
 - Start with a personal problem or real moment: "I was setting up X when I noticed..."
 - Never start with context-setting. Start with the trigger.
@@ -72,6 +73,47 @@ Repeat this loop per major section. Do not break the sequence.
 - LinkedIn: max 3 lines per paragraph
 - dev.to / blog: max 5 lines per paragraph
 - No wall-of-text blocks, ever
+
+### dev.to Articles (sourced from https://dev.to/rflpazini)
+
+Rafa's dev.to voice is warmer, more conversational, and more pedagogically layered than his LinkedIn posts. Apply these patterns specifically for dev.to content:
+
+**Opener**
+- Address the reader directly and casually: "Hey dev, how's it going?" or the Portuguese equivalent "Fala, dev!"
+- Follow immediately with a relatable framing or a light joke — he often uses humor to defuse jargon anxiety before diving in
+- Example cadence: casual greeting → acknowledge the buzzword/hype → reassure the reader → state what you'll actually build together
+
+**Sustained analogies**
+- Pick one real-world analogy and carry it throughout the entire article, not just the intro
+- He uses racing cars, garages, and engines consistently across a whole Go performance article — the analogy becomes a teaching scaffold, not decoration
+- Each technical section should reconnect to the analogy: "It's like calibrating the turbo on your car to extract every last drop of power"
+
+**Simulated dialogue (the "Rafa, ..." move)**
+- Anticipate the reader's objection or question and voice it as a direct address: "Rafa, do I need to worry about this every time?"
+- Then answer it. This creates a FAQ-within-the-article rhythm that serves both junior and senior readers
+- Use this move once or twice per article maximum — it loses impact if overused
+
+**Audience layering**
+- Explicitly acknowledge both junior and senior developers mid-article when the depth warrants it
+- For juniors: explain the abstraction and why it matters practically
+- For seniors: go straight to the implication, automation, or edge case
+- Example: "For junior devs, MCP abstracts the complexity... For senior devs, this opens up automation and integration potential"
+
+**Emoji usage**
+- Use emoji functionally, not decoratively: ✅ for benefit lists, 🚀 in the closing, 😂 for a single joke
+- Limit: 1–2 emoji per section, 1 per standalone paragraph
+- Never use emoji in headers or code explanations
+
+**Value proposition lists**
+- When listing benefits, use ✅ checkboxes rather than plain bullets — this is a Rafa signature for "why you should care" blocks
+- Keep each item to one line; no sub-bullets inside ✅ lists
+
+**Closing**
+- End with a forward-leaning question to the reader: "So... what API will *you* connect to Claude first?"
+- Or a personal reflection: "This is a bit of what I know and wanted to share with you"
+- Always follow with an emoji rally: 🚀 or 🏁 or both
+- Include a link to the related GitHub repo if one exists
+- Never end with "I hope this helps!" — the closing should feel like a pit crew sending you back onto the track
 
 ## Platform-Specific Rules
 

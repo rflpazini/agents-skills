@@ -14,7 +14,7 @@ Invoke the `tdd-java-go` skill and follow red-green-refactor strictly:
 - **GREEN**: Write minimal code to pass
 - **REFACTOR**: Clean up with tests green — apply SOLID, eliminate dead code, use Java 17 / Go idioms
 
-No production code without a failing test first. No exceptions.
+No production code without a failing test first.
 
 ## 2. Coverage Gate — Prove it's tested
 
@@ -24,7 +24,7 @@ After TDD is complete, invoke the `test-coverage` skill and enforce:
 - Print the coverage summary table
 - If any file is below 80%, write more tests before proceeding
 
-No PR without meeting the coverage gate. No exceptions.
+No PR without meeting the coverage gate.
 
 ## 3. Always Works — Prove it works
 

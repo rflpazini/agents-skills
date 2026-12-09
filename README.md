@@ -8,7 +8,7 @@ Skills are structured instructions that teach AI agents **how** to perform speci
 
 ## What are Rules?
 
-Rules (`.mdc` files) are always-on directives that shape agent behavior at the workspace level -- coding standards, workflow constraints, tool preferences. They apply automatically to every interaction within a project.
+Rules are always-on directives that shape agent behavior -- coding standards, workflow constraints, tool preferences. They apply automatically to every interaction. Cursor rules are `.mdc` files in a project's `.cursor/rules/`. Claude Code rules are `.md` files in `~/.claude/rules/` (every project) or a project's `.claude/rules/`; a rule without `paths` frontmatter loads in every session.
 
 ## What are Agents?
 
@@ -18,10 +18,13 @@ Agents (Claude Code subagents) are specialized assistants with their own model, 
 
 | Skill | Description |
 |-------|-------------|
+| `advisor` | Senior reviewer for decisions, plans, and drafts (pt-BR). Finds the deciding constraint and the blind spots instead of validating. |
 | `always-works` | Validation chain: build, run, observe, verify. No "should work" -- only "does work". |
-| `article-writing` | Long-form content with consistent voice, structure, and credibility. |
+| `article-writing` | Long-form content with consistent voice, structure, and credibility. Includes LinkedIn and dev.to voice patterns. |
 | `content-engine` | Multi-platform content creation for social, newsletters, and repurposed campaigns. |
+| `excalidraw-diagrams` | Architecture, sequence, ER, state, and flow diagrams through an Excalidraw export MCP tool. |
 | `frontend-slides` | HTML presentations with animations, built from scratch or converted from PPTX. |
+| `github-profile-readme` | GitHub profile READMEs, repository READMEs, and repo metadata following current best practices. |
 | `integration-test-testcontainers` | Integration tests with Testcontainers for Go (Redis, DynamoDB, MongoDB). |
 | `market-research` | Market sizing, competitive analysis, and decision-oriented research. |
 | `mcp-docker-jira-confluence` | Jira and Confluence access via MCP Docker server. |
@@ -57,11 +60,19 @@ Out of scope for the entire system: UniFi Protect, UniFi Access, UniFi Talk.
 
 ## Rules
 
+### Cursor (`cursor-rules/`)
+
 | Rule | Description |
 |------|-------------|
 | `always-works.mdc` | Enforces TDD → Coverage Gate → Always Works chain on every change. |
 | `jira-confluence-mcp.mdc` | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
 | `open-pr.mdc` | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
+
+### Claude Code (`claude-rules/`)
+
+| Rule | Description |
+|------|-------------|
+| `always-works.md` | Same TDD → Coverage Gate → Always Works chain as `always-works.mdc`, as a global Claude Code rule. |
 
 ## Claude Code Agents
 
@@ -73,12 +84,15 @@ Out of scope for the entire system: UniFi Protect, UniFi Access, UniFi Talk.
 ## Structure
 
 ```
-skills/
+agents-skills/
   cursor-skills/
+    advisor/
     always-works/
     article-writing/
     content-engine/
+    excalidraw-diagrams/
     frontend-slides/
+    github-profile-readme/
     integration-test-testcontainers/
     market-research/
     mcp-docker-jira-confluence/
@@ -104,6 +118,8 @@ skills/
     always-works.mdc
     jira-confluence-mcp.mdc
     open-pr.mdc
+  claude-rules/
+    always-works.md
 ```
 
 ## Installation
@@ -114,7 +130,7 @@ propagate to every tool immediately and you get a single source of truth.
 ### Symlink (recommended)
 
 ```bash
-REPO=/Users/rflpazini/Documents/Development/personal/skills
+REPO=~/path/to/agents-skills
 
 # Cursor
 ln -s "$REPO/cursor-skills/<skill-name>" ~/.cursor/skills/<skill-name>
@@ -122,6 +138,7 @@ ln -s "$REPO/cursor-skills/<skill-name>" ~/.cursor/skills/<skill-name>
 # Claude Code
 ln -s "$REPO/cursor-skills/<skill-name>" ~/.claude/skills/<skill-name>
 ln -s "$REPO/claude-agents/<agent-name>.md" ~/.claude/agents/<agent-name>.md
+ln -s "$REPO/claude-rules/<rule-name>.md" ~/.claude/rules/<rule-name>.md
 
 # Codex
 ln -s "$REPO/cursor-skills/<skill-name>" ~/.codex/skills/<skill-name>
@@ -137,6 +154,7 @@ cp cursor-rules/*.mdc /path/to/project/.cursor/rules/
 # Claude Code
 cp -R cursor-skills/* ~/.claude/skills/
 cp claude-agents/*.md ~/.claude/agents/
+cp claude-rules/*.md ~/.claude/rules/
 
 # Codex
 cp -R cursor-skills/* ~/.codex/skills/
