@@ -1,25 +1,69 @@
 # AI Agent Skills, Rules & Agents
 
-Reusable skills, rules, and agents for AI coding assistants. Works with any tool that supports the skill/rule format -- Cursor, Claude Code, Codex, and others.
+Reusable skills, rules, and subagents for AI coding agents. One `SKILL.md` format and one set of
+agent prompts, used across **Claude Code**, **Grok Build**, **Codex**, and **Cursor**.
 
-## What are Skills?
+- [What's inside](#whats-inside)
+- [Harness support](#harness-support)
+- [Models and effort](#models-and-effort)
+- [Skills](#skills)
+- [Rules](#rules)
+- [Agents](#agents)
+- [Structure](#structure)
+- [Installation](#installation)
 
-Skills are structured instructions that teach AI agents **how** to perform specific tasks. Each skill lives in its own folder with a `SKILL.md` entry point and optional reference material. They're portable across any agent that reads markdown-based skill definitions.
+## What's inside
 
-## What are Rules?
+- **Skills** teach an agent *how* to do a specific task. Each one is a folder with a `SKILL.md`
+  entry point and optional `references/`, loaded on demand when the task matches its description.
+- **Rules** are always-on instructions (coding standards, workflow gates) that load into every
+  session.
+- **Agents** (subagents) are specialists with their own prompt, tools, and memory. They run in a
+  separate context and usually orchestrate one or more skills.
 
-Rules are always-on directives that shape agent behavior -- coding standards, workflow constraints, tool preferences. They apply automatically to every interaction. Cursor rules are `.mdc` files in a project's `.cursor/rules/`. Claude Code rules are `.md` files in `~/.claude/rules/` (every project) or a project's `.claude/rules/`; a rule without `paths` frontmatter loads in every session.
+## Harness support
 
-## What are Agents?
+| Harness | Skills | Agents | Rules |
+|---------|--------|--------|-------|
+| **Claude Code** | `~/.claude/skills/` | `claude-agents/*.md` in `~/.claude/agents/` | `claude-rules/*.md` in `~/.claude/rules/` |
+| **Grok Build** | Reads `~/.claude/skills/` | Reads `~/.claude/agents/` | Reads `~/.claude/rules/` |
+| **Codex** | `~/.codex/skills/` | `codex-agents/*.toml` in `~/.codex/agents/` | Not ported (Codex uses `AGENTS.md`) |
+| **Cursor** | `~/.cursor/skills/` | `~/.cursor/agents/` or a project's `.cursor/agents/` | `cursor-rules/*.mdc` in a project's `.cursor/rules/` |
 
-Agents (Claude Code subagents) are specialized assistants with their own model, tools, and memory. They orchestrate one or more skills to handle complex domains end-to-end. The skill content is portable to any platform; the agent file is the Claude Code wrapper that dispatches to it.
+Grok Build reads the Claude Code folders through its built-in Claude Code compatibility, so a
+Claude Code install covers Grok with no extra files. Run `grok inspect` to see what it picked up.
+
+Codex needs its own agent format (TOML with `developer_instructions`), so each agent that runs
+there has a port in `codex-agents/`. Keep the port's prompt in sync with the Markdown version.
+
+## Models and effort
+
+The agents don't hard-code a model unless the work needs one, so they run on whatever model the
+session uses (Claude Opus, Grok, or GPT in Codex).
+
+| Agent | Claude Code | Grok Build | Codex |
+|-------|-------------|------------|-------|
+| `code-reviewer` | No `model:` line, so it runs on the session model; `effort: high` | Session model | No `model` key, so it inherits the session's model and reasoning effort |
+| `unifi-specialist` | `model: opus` | Not tested | No port |
+
+- **Claude Code:** `model:` takes `opus`, `sonnet`, `haiku`, `fable`, `inherit`, or a full
+  model ID. `effort:` takes `low`, `medium`, `high`, `xhigh`, or `max`.
+- **Grok Build:** a subagent runs on the parent session's model unless it's pinned, either in
+  `~/.grok/config.toml` under `[subagents.models]` or by the agent file's own `model`.
+- **Codex:** add `model` or `model_reasoning_effort` to the TOML to pin either one.
+
+**Shared memory.** `code-reviewer` keeps one memory file,
+`~/.claude/agent-memory/code-reviewer/MEMORY.md`, across all harnesses. Claude Code loads it
+automatically (`memory: user`). In Grok and Codex the agent reads it and appends to it itself.
+`memory: user` also gives the agent Write and Edit in Claude Code, so "read-only" is an
+instruction in the prompt, not a tool restriction.
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
 | `advisor` | Senior reviewer for decisions, plans, and drafts (pt-BR). Finds the deciding constraint and the blind spots instead of validating. |
-| `always-works` | Validation chain: build, run, observe, verify. No "should work" -- only "does work". |
+| `always-works` | Validation chain: build, run, observe, verify. No "should work", only "does work". |
 | `article-writing` | Long-form content with consistent voice, structure, and credibility. Includes LinkedIn and dev.to voice patterns. |
 | `content-engine` | Multi-platform content creation for social, newsletters, and repurposed campaigns. |
 | `excalidraw-diagrams` | Architecture, sequence, ER, state, and flow diagrams through an Excalidraw export MCP tool. |
@@ -29,21 +73,21 @@ Agents (Claude Code subagents) are specialized assistants with their own model, 
 | `market-research` | Market sizing, competitive analysis, and decision-oriented research. |
 | `mcp-docker-jira-confluence` | Jira and Confluence access via MCP Docker server. |
 | `open-pr` | Create PRs with `[TICKET_KEY]: summary` title, follows repo PR templates. |
+| `staff-career-consultant` | Career consultant for the Senior to Staff transition, based on *The Staff Engineer's Path* and *The Pragmatic Programmer*. |
 | `tdd-java-go` | Red-green-refactor TDD for Java (JUnit 5, Spring Boot) and Go (stdlib, testify). |
-| `test-coverage` | Enforce ≥80% line coverage on changed files via JaCoCo / go test -coverprofile. |
-| `staff-career-consultant` | Career consultant for Senior→Staff transition based on *The Staff Engineer's Path* and *The Pragmatic Programmer*. |
-| `unifi-core` | Entry point and orchestrator for any UniFi/Ubiquiti problem. Owns topology discovery, A/B/C/D/E output contract, anti-pattern catalog. |
+| `test-coverage` | Enforce ≥80% line coverage on changed files via JaCoCo / `go test -coverprofile`. |
+| `unifi-core` | Entry point and orchestrator for any UniFi/Ubiquiti problem. Owns topology discovery, the A/B/C/D/E output contract, and the anti-pattern catalog. |
 | `unifi-diagnose` | Read-only data collection and interpretation for UniFi. Routes to domain skills. |
 | `unifi-firewall` | UniFi firewall, NAT, hardware offloading, IDS/IPS. Owns the asymmetric-throughput playbook. |
 | `unifi-routing-switching` | UniFi VLANs, static/PBR routes, STP/RSTP, LAG, port profiles. |
-| `unifi-wireless` | UniFi WiFi -- band steering, fast roaming (802.11r/k/v), channel width, RF surveys. |
-| `unifi-dns-dhcp` | UniFi DNS/DHCP -- per-VLAN DNS, custom resolvers (Pi-hole/Unbound), split DNS. |
+| `unifi-wireless` | UniFi WiFi: band steering, fast roaming (802.11r/k/v), channel width, RF surveys. |
+| `unifi-dns-dhcp` | UniFi DNS/DHCP: per-VLAN DNS, custom resolvers (Pi-hole/Unbound), split DNS. |
 | `unifi-ops-ssh` | Safe SSH execution layer for UniFi changes. Risk gates, rollback capture, Always Works (E) gate. |
 
 ### UniFi Specialist System
 
-The `unifi-*` skills + `unifi-specialist` agent form a multi-skill system that diagnoses
-and fixes any UniFi Network deployment with safety rails. The flow:
+The `unifi-*` skills and the `unifi-specialist` agent form a multi-skill system that diagnoses
+and fixes any UniFi Network deployment with safety rails:
 
 ```
 unifi-core (always loaded)
@@ -60,32 +104,27 @@ Out of scope for the entire system: UniFi Protect, UniFi Access, UniFi Talk.
 
 ## Rules
 
-### Cursor (`cursor-rules/`)
+| Rule | Harness | Description |
+|------|---------|-------------|
+| `claude-rules/always-works.md` | Claude Code, Grok Build | TDD → Coverage Gate → Always Works chain on every change, as a global rule. |
+| `cursor-rules/always-works.mdc` | Cursor | Same chain as a Cursor rule (`alwaysApply: true`). |
+| `cursor-rules/jira-confluence-mcp.mdc` | Cursor | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
+| `cursor-rules/open-pr.mdc` | Cursor | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
 
-| Rule | Description |
-|------|-------------|
-| `always-works.mdc` | Enforces TDD → Coverage Gate → Always Works chain on every change. |
-| `jira-confluence-mcp.mdc` | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
-| `open-pr.mdc` | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
+A Claude Code rule without `paths` frontmatter loads in every session.
 
-### Claude Code (`claude-rules/`)
+## Agents
 
-| Rule | Description |
-|------|-------------|
-| `always-works.md` | Same TDD → Coverage Gate → Always Works chain as `always-works.mdc`, as a global Claude Code rule. |
-
-## Claude Code Agents
-
-| Agent | Description |
-|-------|-------------|
-| `code-reviewer` | Staff-level code reviewer for Java and Go with persistent memory. |
-| `unifi-specialist` | Senior UniFi/Ubiquiti network engineer. Orchestrates the unifi-* skills end-to-end with topology discovery, root-cause diagnosis, rollback-before-apply safety, and Always Works verification. |
+| Agent | Files | Description |
+|-------|-------|-------------|
+| `code-reviewer` | `claude-agents/code-reviewer.md` (Claude Code, Grok Build), `codex-agents/code-reviewer.toml` (Codex) | Staff-level, read-only code reviewer for Java and Go with persistent memory shared across harnesses. |
+| `unifi-specialist` | `claude-agents/unifi-specialist.md` | Senior UniFi/Ubiquiti network engineer. Orchestrates the `unifi-*` skills end-to-end with topology discovery, root-cause diagnosis, rollback-before-apply safety, and Always Works verification. |
 
 ## Structure
 
 ```
 agents-skills/
-  cursor-skills/
+  cursor-skills/        # skills (portable, despite the folder name)
     advisor/
     always-works/
     article-writing/
@@ -97,76 +136,54 @@ agents-skills/
     market-research/
     mcp-docker-jira-confluence/
     open-pr/
+    staff-career-consultant/
     tdd-java-go/
     test-coverage/
-    staff-career-consultant/
     unifi-core/
-      references/
-        failure-modes.md
-        output-contract.md
-        inventory.example.yaml
     unifi-diagnose/
+    unifi-dns-dhcp/
     unifi-firewall/
+    unifi-ops-ssh/
     unifi-routing-switching/
     unifi-wireless/
-    unifi-dns-dhcp/
-    unifi-ops-ssh/
-  claude-agents/
+  claude-agents/        # Claude Code subagents, also read by Grok Build
     code-reviewer.md
     unifi-specialist.md
-  cursor-rules/
+  codex-agents/         # Codex ports of the agents
+    code-reviewer.toml
+  claude-rules/         # Claude Code rules, also read by Grok Build
+    always-works.md
+  cursor-rules/         # Cursor rules
     always-works.mdc
     jira-confluence-mcp.mdc
     open-pr.mdc
-  claude-rules/
-    always-works.md
 ```
 
 ## Installation
 
-The recommended approach is **symlinks**, not copies — that way edits in this repo
-propagate to every tool immediately and you get a single source of truth.
-
-### Symlink (recommended)
+Use **symlinks** so edits in this repo reach every harness at once.
 
 ```bash
 REPO=~/path/to/agents-skills
 
-# Cursor
-ln -s "$REPO/cursor-skills/<skill-name>" ~/.cursor/skills/<skill-name>
-
-# Claude Code
-ln -s "$REPO/cursor-skills/<skill-name>" ~/.claude/skills/<skill-name>
+# Claude Code (Grok Build picks these up too)
+ln -s "$REPO/cursor-skills/<skill-name>"   ~/.claude/skills/<skill-name>
 ln -s "$REPO/claude-agents/<agent-name>.md" ~/.claude/agents/<agent-name>.md
-ln -s "$REPO/claude-rules/<rule-name>.md" ~/.claude/rules/<rule-name>.md
+ln -s "$REPO/claude-rules/<rule-name>.md"   ~/.claude/rules/<rule-name>.md
 
 # Codex
-ln -s "$REPO/cursor-skills/<skill-name>" ~/.codex/skills/<skill-name>
-```
+ln -s "$REPO/cursor-skills/<skill-name>"     ~/.codex/skills/<skill-name>
+ln -s "$REPO/codex-agents/<agent-name>.toml" ~/.codex/agents/<agent-name>.toml
 
-### Copy (one-shot, breaks on repo updates)
-
-```bash
 # Cursor
-cp -R cursor-skills/* ~/.cursor/skills/
-cp cursor-rules/*.mdc /path/to/project/.cursor/rules/
-
-# Claude Code
-cp -R cursor-skills/* ~/.claude/skills/
-cp claude-agents/*.md ~/.claude/agents/
-cp claude-rules/*.md ~/.claude/rules/
-
-# Codex
-cp -R cursor-skills/* ~/.codex/skills/
+ln -s "$REPO/cursor-skills/<skill-name>"   ~/.cursor/skills/<skill-name>
+ln -s "$REPO/claude-agents/<agent-name>.md" ~/.cursor/agents/<agent-name>.md
+cp "$REPO"/cursor-rules/*.mdc /path/to/project/.cursor/rules/
 ```
 
-Adjust paths to match your agent's configuration directory. The `SKILL.md` + `references/` format is standard across platforms.
+To copy instead (a one-shot install that doesn't follow repo updates), use `cp -R` with the
+same source and target paths.
 
-### Cursor agent files
-
-Cursor doesn't read user-defined agent files from `~/.cursor/agents/` (the directory
-exists but isn't loaded). Agent files in `claude-agents/` are **Claude Code subagents**.
-For Cursor, the corresponding skill (e.g. `unifi-core` for the UniFi Specialist) acts as
-the entry point — Cursor's skill loader activates it automatically when relevant terms
-appear, and the skill internally orchestrates the workflow without needing a separate
-agent definition.
+Cursor loads subagent files from version 2.4 on. If your Cursor doesn't load an agent, the
+matching skill (for example `unifi-core` for the UniFi Specialist) works as the entry point on
+its own.
