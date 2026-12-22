@@ -20,7 +20,7 @@ agent prompts, used across **Claude Code**, **Grok Build**, **Codex**, and **Cur
 - **Rules** are always-on instructions (coding standards, workflow gates) that load into every
   session.
 - **Agents** (subagents) are specialists with their own prompt, tools, and memory. They run in a
-  separate context and usually orchestrate one or more skills.
+  separate context. Some orchestrate skills, others review work on their own.
 
 ## Harness support
 
@@ -165,6 +165,8 @@ agents-skills/
     always-works.mdc
     jira-confluence-mcp.mdc
     open-pr.mdc
+  LICENSE
+  THIRD_PARTY_NOTICES.md # credits for skills adapted from other projects
 ```
 
 ## Installation
