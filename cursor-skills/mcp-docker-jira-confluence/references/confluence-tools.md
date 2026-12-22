@@ -41,8 +41,8 @@ All tools use `server: "user-MCP_DOCKER"` via `CallMcpTool`.
 ```
 type=page AND space=DEV
 title~"Meeting Notes"
-siteSearch ~ "pluto sync architecture"
-label=documentation AND space=STCBE
+siteSearch ~ "order sync architecture"
+label=documentation AND space=PROJ
 creator = currentUser() AND lastModified > startOfWeek()
-text ~ "user registration" AND space = STCBE
+text ~ "user registration" AND space = PROJ
 ```

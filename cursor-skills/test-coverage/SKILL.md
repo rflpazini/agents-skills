@@ -100,9 +100,9 @@ Print a summary table:
 ```
 File                                    Coverage   Status
 ─────────────────────────────────────────────────────────
-PlutoBiSyncService.java                    84.2%   PASS
-UserConnectionService.java                 91.0%   PASS
-RegistrationFacade.java                    76.3%   FAIL ← needs 3.7% more
+OrderSyncService.java                      84.2%   PASS
+CustomerService.java                       91.0%   PASS
+CheckoutFacade.java                        76.3%   FAIL ← needs 3.7% more
 ```
 
 ## What Counts as Production Code

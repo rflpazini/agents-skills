@@ -17,11 +17,11 @@ description: >-
 ```
 
 Examples:
-- `[STCBE-1077]: Introduce UserAccountUpdateNotifier`
-- `[STCBE-842]: Fix race condition in session refresh`
-- `[PCAD-310]: Remove deprecated PlutoSync v1 endpoints`
+- `[PROJ-123]: Introduce OrderUpdateNotifier`
+- `[PROJ-118]: Fix race condition in session refresh`
+- `[CORE-45]: Remove deprecated OrderSync v1 endpoints`
 
-Extract the ticket key from the branch name (e.g. `feature/STCBE-1077-notifier` → `STCBE-1077`).
+Extract the ticket key from the branch name (e.g. `feature/PROJ-123-notifier` → `PROJ-123`).
 If the branch has no ticket key, ask the user.
 
 ## Body
@@ -33,9 +33,9 @@ If the branch has no ticket key, ask the user.
 Example summary:
 
 ```markdown
-- Add `UserAccountUpdateNotifier` interface to decouple service layer from transport details
-- Centralize account-update Kafka publishing through `UserAccountService.updateUserAccount()`
-- Remove direct `PlutoUserRegistrationKafkaPublisher` dependency from 4 call-sites
+- Add `OrderUpdateNotifier` interface to decouple service layer from transport details
+- Centralize order-update Kafka publishing through `OrderService.updateOrder()`
+- Remove direct `OrderEventKafkaPublisher` dependency from 4 call-sites
 - Resolves cyclic dependency flagged by Sonar
 ```
 
