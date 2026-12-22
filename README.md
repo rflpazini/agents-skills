@@ -47,6 +47,9 @@ session uses (Claude Opus, Grok, or GPT in Codex).
 | `code-reviewer` | No `model:` line, so it runs on the session model; `effort: high` | Session model | No `model` key, so it inherits the session's model and reasoning effort |
 | `unifi-specialist` | `model: opus` | Not tested | No port |
 | `red-team`, `fact-checker` | No `model:` line, so they run on the session model | Not tested | No port |
+| `advisor` | No `model:` line, so it runs on the session model; `effort: high` | Not tested | No port |
+| `market-researcher` | No `model:` line, so it runs on the session model | Not tested | No port |
+| `coverage-checker` | `model: sonnet`, because it only measures | Not tested | No port |
 
 - **Claude Code:** `model:` takes `opus`, `sonnet`, `haiku`, `fable`, `inherit`, or a full
   model ID. `effort:` takes `low`, `medium`, `high`, `xhigh`, or `max`.
@@ -108,7 +111,7 @@ Out of scope for the entire system: UniFi Protect, UniFi Access, UniFi Talk.
 
 | Rule | Harness | Description |
 |------|---------|-------------|
-| `claude-rules/always-works.md` | Claude Code, Grok Build | TDD → Coverage Gate → Always Works chain on every change, as a global rule. |
+| `claude-rules/always-works.md` | Claude Code, Grok Build | TDD → Coverage Gate → Always Works chain on every change, as a global rule. Measures coverage with the `coverage-checker` agent. |
 | `claude-rules/keep-it-simple.md` | Claude Code, Grok Build | Smallest change that meets the acceptance criteria. Risks get reported, not silently built for. Pairs with `always-works`. |
 | `cursor-rules/always-works.mdc` | Cursor | Same chain as a Cursor rule (`alwaysApply: true`). |
 | `cursor-rules/jira-confluence-mcp.mdc` | Cursor | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
@@ -124,6 +127,23 @@ A Claude Code rule without `paths` frontmatter loads in every session.
 | `unifi-specialist` | `claude-agents/unifi-specialist.md` | Senior UniFi/Ubiquiti network engineer. Orchestrates the `unifi-*` skills end-to-end with topology discovery, root-cause diagnosis, rollback-before-apply safety, and Always Works verification. |
 | `red-team` | `claude-agents/red-team.md` | Attacks a plan or proposal before approval. Ends with PASS, PASS WITH REQUIRED CHANGES or FAIL. |
 | `fact-checker` | `claude-agents/fact-checker.md` | Opens the sources behind each claim and marks it VERIFIED, PARTIALLY VERIFIED or UNVERIFIED in an evidence ledger. |
+| `advisor` | `claude-agents/advisor.md` | Independent verdict on a plan, decision or text (pt-BR). Runs the `advisor` skill without seeing the conversation behind the plan. |
+| `market-researcher` | `claude-agents/market-researcher.md` | Researches one competitor, product or topic and returns a short, sourced summary. Runs the `market-research` skill. |
+| `coverage-checker` | `claude-agents/coverage-checker.md` | Runs the coverage gate for the whole branch and returns only the pass/fail table and uncovered lines. Runs the `test-coverage` skill and never writes tests. |
+
+### Agents that run a skill
+
+`advisor`, `market-researcher` and `coverage-checker` are thin wrappers. Each one preloads its skill
+through the `skills:` frontmatter field, so the method lives only in the `SKILL.md`. Install the
+matching skill along with the agent.
+
+- **Use the agent** for independent work: a second opinion, one research topic per agent in
+  parallel, or a test run whose output would fill the main session.
+- **Use the skill** for a quick question, or when the work needs back and forth with you.
+
+An agent doesn't see the conversation and can't ask you questions, so put everything it needs in
+the prompt. If you get a skill from a plugin, use its full name in the agent file, such as
+`market-research:market-research`.
 
 ## Structure
 
@@ -152,8 +172,11 @@ agents-skills/
     unifi-routing-switching/
     unifi-wireless/
   claude-agents/        # Claude Code subagents, also read by Grok Build
+    advisor.md
     code-reviewer.md
+    coverage-checker.md
     fact-checker.md
+    market-researcher.md
     red-team.md
     unifi-specialist.md
   codex-agents/         # Codex ports of the agents

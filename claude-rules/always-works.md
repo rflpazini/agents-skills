@@ -15,11 +15,10 @@ No production code without a failing test first.
 
 ## 2. Coverage Gate — Prove it's tested
 
-After TDD is complete, invoke the `test-coverage` skill and enforce:
-- Run `./gradlew test jacocoTestReport` (or `go test -coverprofile` for Go)
+After TDD is complete, run the `coverage-checker` agent with the repository path and base branch. It measures with `./gradlew test jacocoTestReport` (or `go test -coverprofile` for Go). If the agent isn't available, invoke the `test-coverage` skill instead. Enforce:
 - Every changed production file has **≥80% line coverage**
 - Print the coverage summary table
-- If any file is below 80%, write more tests before proceeding
+- If any file is below 80%, write more tests in the main session, then run the agent again before proceeding
 
 No PR without meeting the coverage gate.
 
