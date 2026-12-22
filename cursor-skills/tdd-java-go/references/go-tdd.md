@@ -46,7 +46,7 @@ func TestIsValidEmail(t *testing.T) {
         {"empty string", "", false},
         {"valid email", "user@example.com", true},
         {"missing at sign", "no-at-sign", false},
-        {"anonymous email", "anon_x@anonymous.com", false},
+        {"anonymous email", "guest_x@guest.example", false},
     }
 
     for _, tt := range tests {

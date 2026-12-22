@@ -57,10 +57,10 @@ All tools use `server: "user-MCP_DOCKER"` via `CallMcpTool`.
 ## Common JQL Examples
 
 ```
-project = STCBE AND status = "In Progress"
+project = PROJ AND status = "In Progress"
 assignee = currentUser() AND updated >= -7d
-project = STCBE AND issuetype = Bug AND priority = High
-labels = Convergence AND project = STCBE
-parent = STCBE-1000
+project = PROJ AND issuetype = Bug AND priority = High
+labels = backend AND project = PROJ
+parent = PROJ-100
 sprint in openSprints()
 ```

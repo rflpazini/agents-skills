@@ -1,4 +1,4 @@
 interface:
   display_name: "Jira & Confluence MCP"
   short_description: "Use MCP_DOCKER for Jira and Confluence tasks"
-  default_prompt: "Use $mcp-docker-jira-confluence to fetch Jira ticket STCBE-1077"
+  default_prompt: "Use $mcp-docker-jira-confluence to fetch Jira ticket PROJ-123"

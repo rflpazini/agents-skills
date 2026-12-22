@@ -1,6 +1,6 @@
 ---
 name: mcp-docker-jira-confluence
-description: Access Jira and Confluence via the MCP_DOCKER server. Use when the user mentions Jira ticket keys (e.g., STCBE-1077), asks to search/create/update Jira issues, search/read/edit Confluence pages, check sprint status, transition tickets, add comments, or any task involving Jira or Confluence data.
+description: Access Jira and Confluence via the MCP_DOCKER server. Use when the user mentions Jira ticket keys (e.g., PROJ-123), asks to search/create/update Jira issues, search/read/edit Confluence pages, check sprint status, transition tickets, add comments, or any task involving Jira or Confluence data.
 ---
 
 # Jira & Confluence via MCP_DOCKER
@@ -26,7 +26,7 @@ Tool schemas live at: `mcps/user-MCP_DOCKER/tools/<tool_name>.json`
 
 ```
 toolName: "jira_get_issue"
-arguments: { "issue_key": "STCBE-1077" }
+arguments: { "issue_key": "PROJ-123" }
 ```
 
 Add `"fields": "*all"` for all fields, or `"expand": "changelog"` for history.
@@ -35,7 +35,7 @@ Add `"fields": "*all"` for all fields, or `"expand": "changelog"` for history.
 
 ```
 toolName: "jira_search"
-arguments: { "jql": "project = STCBE AND assignee = currentUser()", "limit": 20 }
+arguments: { "jql": "project = PROJ AND assignee = currentUser()", "limit": 20 }
 ```
 
 ### Transition a ticket
@@ -47,7 +47,7 @@ arguments: { "jql": "project = STCBE AND assignee = currentUser()", "limit": 20 
 
 ```
 toolName: "jira_add_comment"
-arguments: { "issue_key": "STCBE-1077", "body": "Comment in **Markdown**" }
+arguments: { "issue_key": "PROJ-123", "body": "Comment in **Markdown**" }
 ```
 
 For full Jira tool catalog: read [references/jira-tools.md](references/jira-tools.md)
@@ -58,10 +58,10 @@ For full Jira tool catalog: read [references/jira-tools.md](references/jira-tool
 
 ```
 toolName: "confluence_search"
-arguments: { "query": "pluto user sync architecture" }
+arguments: { "query": "order sync architecture" }
 ```
 
-Use CQL for advanced queries: `{ "query": "type=page AND space=STCBE AND label=architecture" }`
+Use CQL for advanced queries: `{ "query": "type=page AND space=PROJ AND label=architecture" }`
 
 ### Read a page
 
@@ -74,7 +74,7 @@ arguments: { "page_id": "123456789" }
 By title + space:
 ```
 toolName: "confluence_get_page"
-arguments: { "title": "Pluto Sync Design", "space_key": "STCBE" }
+arguments: { "title": "Order Sync Design", "space_key": "PROJ" }
 ```
 
 For full Confluence tool catalog: read [references/confluence-tools.md](references/confluence-tools.md)

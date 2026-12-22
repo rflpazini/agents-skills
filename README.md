@@ -11,6 +11,7 @@ agent prompts, used across **Claude Code**, **Grok Build**, **Codex**, and **Cur
 - [Agents](#agents)
 - [Structure](#structure)
 - [Installation](#installation)
+- [License](#license)
 
 ## What's inside
 
@@ -19,7 +20,7 @@ agent prompts, used across **Claude Code**, **Grok Build**, **Codex**, and **Cur
 - **Rules** are always-on instructions (coding standards, workflow gates) that load into every
   session.
 - **Agents** (subagents) are specialists with their own prompt, tools, and memory. They run in a
-  separate context and usually orchestrate one or more skills.
+  separate context. Some orchestrate skills, others review work on their own.
 
 ## Harness support
 
@@ -45,6 +46,7 @@ session uses (Claude Opus, Grok, or GPT in Codex).
 |-------|-------------|------------|-------|
 | `code-reviewer` | No `model:` line, so it runs on the session model; `effort: high` | Session model | No `model` key, so it inherits the session's model and reasoning effort |
 | `unifi-specialist` | `model: opus` | Not tested | No port |
+| `red-team`, `fact-checker` | No `model:` line, so they run on the session model | Not tested | No port |
 
 - **Claude Code:** `model:` takes `opus`, `sonnet`, `haiku`, `fable`, `inherit`, or a full
   model ID. `effort:` takes `low`, `medium`, `high`, `xhigh`, or `max`.
@@ -107,6 +109,7 @@ Out of scope for the entire system: UniFi Protect, UniFi Access, UniFi Talk.
 | Rule | Harness | Description |
 |------|---------|-------------|
 | `claude-rules/always-works.md` | Claude Code, Grok Build | TDD → Coverage Gate → Always Works chain on every change, as a global rule. |
+| `claude-rules/keep-it-simple.md` | Claude Code, Grok Build | Smallest change that meets the acceptance criteria. Risks get reported, not silently built for. Pairs with `always-works`. |
 | `cursor-rules/always-works.mdc` | Cursor | Same chain as a Cursor rule (`alwaysApply: true`). |
 | `cursor-rules/jira-confluence-mcp.mdc` | Cursor | Auto-fetches Jira ticket context via MCP when a ticket key is mentioned. |
 | `cursor-rules/open-pr.mdc` | Cursor | Enforces draft PRs, tight scope, no leftover TODOs, and pre-PR quality checks. |
@@ -119,6 +122,8 @@ A Claude Code rule without `paths` frontmatter loads in every session.
 |-------|-------|-------------|
 | `code-reviewer` | `claude-agents/code-reviewer.md` (Claude Code, Grok Build), `codex-agents/code-reviewer.toml` (Codex) | Staff-level, read-only code reviewer for Java and Go with persistent memory shared across harnesses. |
 | `unifi-specialist` | `claude-agents/unifi-specialist.md` | Senior UniFi/Ubiquiti network engineer. Orchestrates the `unifi-*` skills end-to-end with topology discovery, root-cause diagnosis, rollback-before-apply safety, and Always Works verification. |
+| `red-team` | `claude-agents/red-team.md` | Attacks a plan or proposal before approval. Ends with PASS, PASS WITH REQUIRED CHANGES or FAIL. |
+| `fact-checker` | `claude-agents/fact-checker.md` | Opens the sources behind each claim and marks it VERIFIED, PARTIALLY VERIFIED or UNVERIFIED in an evidence ledger. |
 
 ## Structure
 
@@ -148,15 +153,20 @@ agents-skills/
     unifi-wireless/
   claude-agents/        # Claude Code subagents, also read by Grok Build
     code-reviewer.md
+    fact-checker.md
+    red-team.md
     unifi-specialist.md
   codex-agents/         # Codex ports of the agents
     code-reviewer.toml
   claude-rules/         # Claude Code rules, also read by Grok Build
     always-works.md
+    keep-it-simple.md
   cursor-rules/         # Cursor rules
     always-works.mdc
     jira-confluence-mcp.mdc
     open-pr.mdc
+  LICENSE
+  THIRD_PARTY_NOTICES.md # credits for skills adapted from other projects
 ```
 
 ## Installation
@@ -187,3 +197,8 @@ same source and target paths.
 Cursor loads subagent files from version 2.4 on. If your Cursor doesn't load an agent, the
 matching skill (for example `unifi-core` for the UniFi Specialist) works as the entry point on
 its own.
+
+## License
+
+[MIT](LICENSE). Some skills are adapted from other MIT projects, listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

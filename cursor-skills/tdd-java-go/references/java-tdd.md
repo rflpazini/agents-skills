@@ -20,12 +20,12 @@ This project uses **Java 17** (Adoptium), **Spring Boot 2.5**, **Gradle**, **Lom
 
 ```java
 // Prefer records for immutable data carriers
-public record KafkaMessageKey(String oid) {}
+public record OrderEventKey(String orderId) {}
 
 public record PublishResult(boolean success, String messageId) {}
 
 // Use inline records for method-local bundles
-private record ResolvedUser(Long userId, String mongoId) {}
+private record ResolvedUser(Long userId, String customerId) {}
 ```
 
 ### Pattern Matching for instanceof
@@ -158,10 +158,10 @@ assertThatThrownBy(() -> service.call()).isInstanceOf(IllegalStateException.clas
 ```java
 @SpringBootTest
 @ActiveProfiles("test")
-class PlutoBiSyncServiceIT {
+class OrderSyncServiceIT {
 
-    @Autowired PlutoBiSyncService service;
-    @MockBean PlutoUserRegistrationKafkaPublisher kafkaPublisher;
+    @Autowired OrderSyncService service;
+    @MockBean OrderEventKafkaPublisher kafkaPublisher;
 
     @Test
     void publish_sendsKafkaMessage_forRealUser() {
@@ -185,9 +185,9 @@ Use `@SpringBootTest` sparingly — only when testing real wiring matters. Prefe
 @ParameterizedTest
 @CsvSource({
     "'', false",
-    "'valid@email.com', true",
+    "'user@example.com', true",
     "'no-at-sign', false",
-    "'anonymous_x@anonymous.com', false"
+    "'guest_x@guest.example', false"
 })
 void isValidEmail_classifiesCorrectly(String email, boolean expected) {
     assertThat(validator.isValid(email)).isEqualTo(expected);
@@ -198,7 +198,7 @@ void isValidEmail_classifiesCorrectly(String email, boolean expected) {
 
 ```bash
 # Single test class
-./gradlew test --tests "com.paramount.api.service.useraccount.UserAccountServiceTest"
+./gradlew test --tests "com.example.shop.user.UserAccountServiceTest"
 
 # Single test method
 ./gradlew test --tests "*.UserAccountServiceTest.findById_returnsUser_whenExists"

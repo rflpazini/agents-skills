@@ -10,8 +10,8 @@ Multi-module: `<module>/build/reports/jacoco/test/jacocoTestReport.xml`
 
 ```xml
 <report name="project">
-  <package name="com/paramount/api/plutotv/sync">
-    <sourcefile name="PlutoBiSyncService.java">
+  <package name="com/example/shop/order">
+    <sourcefile name="OrderSyncService.java">
       <line nr="41" mi="0" ci="1" mb="0" cb="0"/>
       <line nr="42" mi="1" ci="0" mb="0" cb="0"/>
       <counter type="INSTRUCTION" missed="20" covered="180"/>
@@ -39,12 +39,12 @@ Example: `covered=72, missed=8` → `72 / 80 * 100 = 90.0%`
 Convert the Java file path to JaCoCo's format:
 
 ```
-src/main/java/com/paramount/api/plutotv/sync/PlutoBiSyncService.java
-→ package: com/paramount/api/plutotv/sync
-→ sourcefile: PlutoBiSyncService.java
+src/main/java/com/example/shop/order/OrderSyncService.java
+→ package: com/example/shop/order
+→ sourcefile: OrderSyncService.java
 ```
 
-Search: `<package name="com/paramount/api/plutotv/sync">` → `<sourcefile name="PlutoBiSyncService.java">`
+Search: `<package name="com/example/shop/order">` → `<sourcefile name="OrderSyncService.java">`
 
 ## Identifying Uncovered Lines
 
@@ -62,11 +62,11 @@ Lines with `mb > 0` have uncovered branches (partial coverage).
 
 ```bash
 # Quick check: parse coverage for a specific file using xmllint
-xmllint --xpath '//sourcefile[@name="PlutoBiSyncService.java"]/counter[@type="LINE"]' \
+xmllint --xpath '//sourcefile[@name="OrderSyncService.java"]/counter[@type="LINE"]' \
   build/reports/jacoco/test/jacocoTestReport.xml
 
 # Using grep for quick scan
-grep -A1 'sourcefile name="PlutoBiSyncService.java"' \
+grep -A1 'sourcefile name="OrderSyncService.java"' \
   build/reports/jacoco/test/jacocoTestReport.xml | grep 'type="LINE"'
 ```
 

@@ -22,9 +22,9 @@ Apply in this order. Stop when the next level adds complexity without measurable
 private void process(UserAccount user) {
     if (user != null) {
         if (!isAnonymous(user.getEmail())) {
-            String mongoId = resolveMongoUserId(user.getId());
-            if (mongoId != null) {
-                publish(user, mongoId);
+            String customerId = resolveCustomerId(user.getId());
+            if (customerId != null) {
+                publish(user, customerId);
             }
         }
     }
@@ -34,9 +34,9 @@ private void process(UserAccount user) {
 private void process(UserAccount user) {
     if (user == null) return;
     if (isAnonymous(user.getEmail())) return;
-    var mongoId = resolveMongoUserId(user.getId());
-    if (mongoId == null) return;
-    publish(user, mongoId);
+    var customerId = resolveCustomerId(user.getId());
+    if (customerId == null) return;
+    publish(user, customerId);
 }
 ```
 
@@ -101,17 +101,17 @@ Apply pragmatically. These are design heuristics, not laws — use them when the
 A class changes for one reason. If you describe what it does using "and", split it.
 
 ```java
-// Violation: publishes AND resolves connections AND syncs to Braze
-class PlutoSyncManager {
+// Violation: publishes AND resolves customers AND syncs to the CRM
+class OrderSyncManager {
     void publish(event) { ... }
-    String resolveConnection(userId) { ... }
-    void syncBraze(event) { ... }
+    String resolveCustomer(userId) { ... }
+    void syncCrm(event) { ... }
 }
 
 // Fixed: each class owns one concern
-class PlutoKafkaPublisher { void publish(message) { ... } }
-class PlutoConnectionResolver { String resolve(userId) { ... } }
-class BrazeUserDataSyncing { void sync(event, mongoId) { ... } }
+class OrderPublisher { void publish(message) { ... } }
+class CustomerResolver { String resolve(userId) { ... } }
+class CrmSync { void sync(event, customerId) { ... } }
 ```
 
 ### O — Open/Closed
@@ -120,13 +120,13 @@ Extend behavior without modifying existing code. Strategy and Factory patterns s
 
 ```java
 // Open for extension via new Strategy implementations
-interface CollectionItemsFetchStrategy {
-    List<Item> fetch(CollectionRequestContext context);
+interface ProductFetchStrategy {
+    List<Item> fetch(ProductRequest request);
 }
 
 // Each new data source = new class, zero changes to existing code
-class PersonalizedFetchStrategy implements CollectionItemsFetchStrategy { ... }
-class CachedFetchStrategy implements CollectionItemsFetchStrategy { ... }
+class PersonalizedFetchStrategy implements ProductFetchStrategy { ... }
+class CachedFetchStrategy implements ProductFetchStrategy { ... }
 ```
 
 ### L — Liskov Substitution
@@ -145,12 +145,12 @@ interface UserService {
     UserAccount findById(Long id);
     void updateAccount(UserAccount user);
     void sendWelcomeEmail(UserAccount user);
-    void syncToPluto(UserAccount user);
+    void syncToCrm(UserAccount user);
 }
 
 // Segregated — each client depends only on what it needs
 interface UserAccountFinder { UserAccount findById(Long id); }
-interface UserAccountUpdateNotifier { void notifyAccountUpdate(UserAccount user); }
+interface AccountUpdateListener { void onAccountUpdate(UserAccount user); }
 ```
 
 ### D — Dependency Inversion
@@ -162,10 +162,10 @@ Depend on abstractions at module boundaries. Concrete classes are fine within a 
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
-class PlutoBiSyncService {
-    UserConnectionService userConnectionService;        // interface
-    RegistrationFacade registrationFacade;              // facade abstracts subsystem
-    Optional<PlutoPublishingDependencies> publishingDeps; // Optional for conditional wiring
+class OrderSyncService {
+    CustomerService customerService;                    // interface
+    CheckoutFacade checkoutFacade;                      // facade abstracts subsystem
+    Optional<EventPublisher> eventPublisher;            // Optional for conditional wiring
 }
 ```
 
@@ -186,14 +186,14 @@ Use patterns when they solve a real problem. Never introduce a pattern "for arch
 @RequiredArgsConstructor
 class CacheStrategyResolver {
     final FeatureConfigProvider configProvider;
-    final VarnishCacheStrategy varnishStrategy;
-    final FastlyCacheStrategy fastlyStrategy;
+    final SharedCacheStrategy sharedStrategy;
+    final PerUserCacheStrategy perUserStrategy;
 
     CacheStrategy resolve(RequestContext context) {
-        if (context.isMarquee() && configProvider.isNonPersonalizedMarqueeEnabled()) {
-            return varnishStrategy;
+        if (context.isAnonymous() && configProvider.isSharedCacheEnabled()) {
+            return sharedStrategy;
         }
-        return fastlyStrategy;
+        return perUserStrategy;
     }
 }
 ```
@@ -204,10 +204,10 @@ class CacheStrategyResolver {
 
 ```java
 @RequiredArgsConstructor
-class ConfigEndpointFactory {
-    final Map<String, ConfigEndpointCreator> creators;
+class ReportExporterFactory {
+    final Map<String, ReportExporterCreator> creators;
 
-    ConfigEndpoint create(String type) {
+    ReportExporter create(String type) {
         var creator = creators.get(type);
         if (creator == null) throw new IllegalArgumentException("Unknown type: " + type);
         return creator.create();
@@ -222,12 +222,12 @@ class ConfigEndpointFactory {
 ```java
 @Service
 @RequiredArgsConstructor
-class RegistrationFacade {
-    final UserAccountService userAccountService;
-    final EmailVerificationService emailService;
-    final PlutoSyncService plutoSync;
+class CheckoutFacade {
+    final OrderService orderService;
+    final PaymentService paymentService;
+    final OrderSyncService orderSync;
 
-    RegistrationResult registerUserAccount(RegistrationRequest request) {
+    CheckoutResult checkout(CheckoutRequest request) {
         // orchestrates the subsystem — callers see one method
     }
 }
